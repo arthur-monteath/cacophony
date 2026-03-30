@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://cwe2a0j2btunp"]
+
+[ext_resource type="Script" uid="uid://bg7lkjt5xvnj8" path="res://camera_3d.gd" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://b2kfuq8x85qd5" path="res://beating.gd" id="1_feb5d"]
+[ext_resource type="AudioStream" uid="uid://5tp1pe8qkxue" path="res://sounds/estringpikc.mp3" id="2_7jktm"]
+[ext_resource type="AudioStream" uid="uid://dyrtevrhw1mtp" path="res://sounds/click.mp3" id="2_eow3j"]
+[ext_resource type="AudioStream" uid="uid://pscw6w76twbm" path="res://sounds/flute.mp3" id="2_fc0e3"]
+[ext_resource type="Shader" uid="uid://dwml2cf02ijoj" path="res://overlay.gdshader" id="2_feb5d"]
+[ext_resource type="AudioStream" uid="uid://deuqqpweywomc" path="res://sounds/notea3.mp3" id="3_7jktm"]
+[ext_resource type="AudioStream" uid="uid://8kvbtbiohbh3" path="res://sounds/windchime.mp3" id="5_vef74"]
+[ext_resource type="AudioStream" uid="uid://466cq45kgy60" path="res://sounds/pianonote.mp3" id="6_j5wjh"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_80nbo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i3pqv"]
+render_priority = 0
+shader = ExtResource("2_feb5d")
+shader_parameter/pixel_size = 1.0
+shader_parameter/color_levels = 5.0
+shader_parameter/gamma = Vector2(2.5, 2.5)
+
+[sub_resource type="QuadMesh" id="QuadMesh_4flbx"]
+material = SubResource("ShaderMaterial_i3pqv")
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_80nbo"]
+size = Vector2(20, 20)
+
+[node name="Game" type="Node" unique_id=1668704693]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=22253447]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1129302505]
+shape = SubResource("WorldBoundaryShape3D_80nbo")
+
+[node name="red1" type="OmniLight3D" parent="StaticBody3D" unique_id=703284221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8286532, 0.403852, -2.0052953)
+light_color = Color(1, 0.23921569, 0.4509804, 1)
+light_energy = 2.0
+script = ExtResource("1_feb5d")
+high = 2.0
+low = 0.75
+time_high = 0.2
+phase = 0.2
+on_low = true
+
+[node name="audio" type="AudioStreamPlayer3D" parent="StaticBody3D/red1" unique_id=683793713]
+stream = ExtResource("2_eow3j")
+
+[node name="red2" type="OmniLight3D" parent="StaticBody3D" unique_id=1870194556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7866468, 0.403852, -0.41378692)
+light_color = Color(1, 0.23921569, 0.4509804, 1)
+light_energy = 1.8
+script = ExtResource("1_feb5d")
+high = 1.8
+time_low = 0.42
+low = 0.5
+time_high = 0.2
+phase = 0.2
+on_low = true
+
+[node name="audio" type="AudioStreamPlayer3D" parent="StaticBody3D/red2" unique_id=1752411755]
+stream = ExtResource("2_eow3j")
+
+[node name="red3" type="OmniLight3D" parent="StaticBody3D" unique_id=1477664819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.775546, 0.403852, -2.0980043)
+light_color = Color(1, 0.23921569, 0.4509804, 1)
+light_energy = 2.0
+script = ExtResource("1_feb5d")
+high = 2.25
+low = 0.8
+time_high = 0.21
+phase = 0.2
+on_low = true
+
+[node name="audio" type="AudioStreamPlayer3D" parent="StaticBody3D/red3" unique_id=1524538321]
+stream = ExtResource("2_eow3j")
+
+[node name="green" type="OmniLight3D" parent="StaticBody3D" unique_id=547111976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.64989, 0.403852, 1.8575895)
+light_color = Color(1.92523e-07, 0.691501, 0.4009337, 1)
+light_energy = 4.0
+omni_range = 2.3090065
+script = ExtResource("1_feb5d")
+high = 4.0
+time_low = 0.8
+low = 2.0
+time_high = 0.2
+phase = 0.4
+on_low = true
+
+[node name="audio" type="AudioStreamPlayer3D" parent="StaticBody3D/green" unique_id=480371627]
+stream = ExtResource("2_7jktm")
+volume_db = -6.0
+
+[node name="purple" type="OmniLight3D" parent="StaticBody3D" unique_id=409858214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5679274, 0.403852, 1.8884923)
+light_color = Color(0.58249503, 0.5421358, 0.771955, 1)
+light_energy = 6.0
+omni_range = 3.4725778
+script = ExtResource("1_feb5d")
+high = 6.0
+time_low = 0.2
+low = 3.0
+time_high = 0.8
+on_low = true
+
+[node name="audio" type="AudioStreamPlayer3D" parent="StaticBody3D/purple" unique_id=1373922486]
+stream = ExtResource("3_7jktm")
+volume_db = -8.0
+
+[node name="yellow" type="OmniLight3D" parent="StaticBody3D" unique_id=903021386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46891975, 0.403852, 3.0164533)
+light_color = Color(0.65109265, 0.47471654, 1.732707e-06, 1)
+light_energy = 24.0
+omni_range = 1.9815288
+script = ExtResource("1_feb5d")
+high = 24.0
+time_low = 4.0
+time_high = 0.2
+on_low = true
+
+[node name="audio" type="AudioStreamPlayer3D" parent="StaticBody3D/yellow" unique_id=836796307]
+stream = ExtResource("5_vef74")
+
+[node name="cyan" type="OmniLight3D" parent="StaticBody3D" unique_id=1487622114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2283487, 0.403852, -2.9169378)
+light_color = Color(0.4580112, 0.5771841, 0.5819453, 1)
+light_energy = 2.0
+omni_range = 1.0445241
+script = ExtResource("1_feb5d")
+high = 2.0
+time_low = 0.3
+time_high = 0.1
+on_low = true
+
+[node name="audio" type="AudioStreamPlayer3D" parent="StaticBody3D/cyan" unique_id=32066618]
+stream = ExtResource("2_fc0e3")
+
+[node name="blue" type="OmniLight3D" parent="StaticBody3D" unique_id=1707943869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2337394, 1.0853465, 0.12913463)
+light_color = Color(0, 0.5946498, 0.91065097, 1)
+light_energy = 5.0
+omni_range = 3.785206
+script = ExtResource("1_feb5d")
+time_low = 0.2
+time_high = 0.8
+phase = 0.4
+on_low = true
+
+[node name="audio" type="AudioStreamPlayer3D" parent="StaticBody3D/blue" unique_id=579548079]
+stream = ExtResource("6_j5wjh")
+volume_db = -20.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2141747419]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.5044503, 0)
+projection = 1
+fov = 30.0
+size = 10.0
+script = ExtResource("1_e2o6t")
+
+[node name="Shader" type="MeshInstance3D" parent="Camera3D" unique_id=1204858783]
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_4flbx")
+
+[node name="Floor" type="MeshInstance3D" parent="Camera3D" unique_id=868173891]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.9689578e-07, -4.5044503)
+mesh = SubResource("PlaneMesh_80nbo")
